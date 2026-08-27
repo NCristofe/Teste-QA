@@ -28,7 +28,7 @@ Essas duas últimas dependências (`cypress-file-upload` e `start-server-and-tes
 
 > **Observação (Windows 11 24H2+):** em builds do Windows que removeram o `wmic.exe` (usado internamente pelo Cypress/`start-server-and-test` para encerrar processos), o comando `npm test` pode reportar um erro `spawn wmic.exe ENOENT` **após** a mensagem "All specs passed!" — trata-se de uma falha na limpeza do processo do servidor, não uma falha de teste. Os resultados exibidos no relatório do Cypress (specs/tests passando) são a fonte de verdade.
 
-**Execução validada em 2026-08-27:** `npm test` — **6/6 testes passando** (1 em `form.cy.js`, 5 em `login.cy.js`).
+**Execução validada em 2026-08-27:** `npm test` — **7/7 testes passando** (2 em `form.cy.js`, 5 em `login.cy.js`).
 
 
 ## 4. Cenários de teste
@@ -50,6 +50,7 @@ Essas duas últimas dependências (`cypress-file-upload` e `start-server-and-tes
 | ID | Cenário | Pré-condições | Passos resumidos | Resultado esperado |
 |---|---|---|---|---|
 | FORM-01 | Preenchimento e envio completo do formulário de consultoria | Login realizado com sucesso (`4DM@gmail.com` / `4DM`) | 1. Acessar "Formulários"<br>2. Confirmar título "Consultoria"<br>3. Preencher nome, email e telefone<br>4. Selecionar "In Company" no select<br>5. Marcar "Pessoa Jurídica" (e validar que "Pessoa Física" não fica marcada)<br>6. Preencher documento<br>7. Marcar canais "Instagram", "LinkedIn" e "Indicação de Amigo"<br>8. Anexar arquivo (`arquivo-teste.pdf`)<br>9. Preencher descrição no textarea<br>10. Adicionar tecnologias "Cypress" e "JavaScript"<br>11. Aceitar termos de uso<br>12. Clicar em "Enviar formulário" | Botão "Enviar formulário" fica habilitado antes do clique; mensagem "Sucesso!" é exibida após o envio |
+| FORM-02 | Validar campos obrigatórios em branco | Login realizado com sucesso (`4DM@gmail.com` / `4DM`) | 1. Acessar "Formulários"<br>2. Sem preencher nada, clicar direto em "Enviar formulário" (botão já vem habilitado) | As mensagens "Digite nome e sobrenome", "Informe um email válido" e "Você precisa aceitar os termos de uso" são exibidas; a mensagem "Sucesso!" não aparece. Telefone, CPF e demais campos não têm validação obrigatória |
 
 ## 5. Fora do escopo / observações
 
