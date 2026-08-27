@@ -54,6 +54,5 @@ Essas duas últimas dependências (`cypress-file-upload` e `start-server-and-tes
 
 ## 5. Fora do escopo / observações
 
-- Não há, até o momento, testes cobrindo campos obrigatórios do formulário isoladamente (ex.: envio sem aceitar os termos, sem anexo, ou com campos em branco) — candidatos a novos cenários (`FORM-02`, `FORM-03`, ...).
 - Não há testes de responsividade além do viewport `macbook-16`.
 - Não há testes de API/backend — a suíte cobre apenas a camada de UI (E2E).

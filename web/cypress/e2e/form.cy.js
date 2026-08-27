@@ -5,8 +5,8 @@ describe('Formulario', () => {
         cy.contains('button', 'Formulários').should('be.visible').click();
         cy.contains('h1', 'Consultoria').should('be.visible');
 
-         cy.get('#name').type('Miguel Silva');
-        cy.get('#email').type('mzsilvaw@gmail.com');
+         cy.get('#name').type('Ana Ferreira');
+        cy.get('#email').type('ana.ferreira@teste.com');
         cy.get('#phone').type('11999999999');
 
         cy.get('select').select('In Company');
